@@ -1,0 +1,78 @@
+package Frontend;
+class  User{
+	private Integer ID;
+	private String userName;
+	private String password;
+	public User(){
+		
+	}
+	public User(Integer ID,String userName, String password) {
+		this.ID=ID;
+		this.userName=userName;
+		this.password=password;// this removes shadowing Problem
+	}
+	public Integer getID() {
+		return ID;
+	}
+	public void setID(Integer ID) {
+		this.ID = ID;
+	}
+	public String getUserName() {
+		return userName;
+	}
+	public void setUserName(String userName) {
+		this.userName = userName;
+	}
+	public String getPassword() {
+		return password;
+	}
+	public void setPassword(String password) {
+		this.password = password;
+	}
+	
+		
+}
+// UserBO class Begins 
+class UserBO{
+	private User[] getUsers()
+	{
+	   User[] users = new User[3];// 	We are creating  Array of user objects to store.
+	   users[0]= new User(1,"nagur shareef","bcd");
+	   users[1]=new User(2,"basheeruddin","cde");
+	   users[2]=new User(3,"pandu","def");
+	   return users;
+	}
+	private String encryptPassword(String s)
+	{
+		String es ="";
+		for(int i=0;i<s.length();i++)
+		{
+			es = es +((char)(s.charAt(i)+1));
+		}
+		return es;
+	}
+	public boolean validate(String userName, String password)
+	{
+		User[]  users = getUsers();
+		for(int i=0;i<users.length;i++)
+		{
+			String uName = users[i].getUserName();
+			String pass = users[i].getPassword();
+			if(uName.equals(userName)&&pass.equals(encryptPassword(password)))
+			{
+				return true;
+			}
+		}
+		return false;
+		
+	}
+}
+public class Main {
+ public static void main(String[] args) {
+	 UserBO ub = new UserBO();
+	        if( ub.validate("nagur shareef", "abc"))
+			{
+		       System.out.println("Log in Sucessful");
+			}
+}
+}
